@@ -1,29 +1,33 @@
-# caretPassedText — Texto atravessado pelo cursor
+# Caret Passed Text (aka Careta)
 
 Criado por **Zaorion** ([github.com/zaorion](https://github.com/zaorion)).
 
 Complemento para o leitor de telas NVDA. No celular, o TalkBack (Android) e o VoiceOver (iPhone) falam o texto que o cursor atravessou ao andar por caractere ou por palavra. No computador, o NVDA fala o texto que fica na posição de chegada do cursor. Este complemento faz o NVDA se comportar como o leitor de telas do celular: ao usar as setas esquerda e direita (caractere) ou Ctrl+setas esquerda e direita (palavra) em campos de edição, ele fala exatamente o trecho que o cursor atravessou.
 
-Atalho para ativar e desativar: **NVDA+Shift+F12 (Insert+Shift+F12 no teclado padrão)**. Ao ativar, tocam dois bipes subindo; ao desativar, dois bipes descendo.
+Atalho para ativar e desativar: **NVDA+Shift+F12 (Insert+Shift+F12 no teclado padrão)**. Ao ativar, toca um bipe agudo; ao desativar, um bipe grave.
 
-# caretPassedText — Caret passed text
+# Caret Passed Text (aka Careta)
 
 Created by **Zaorion** ([github.com/zaorion](https://github.com/zaorion)).
 
 An add-on for the NVDA screen reader. On mobile phones, TalkBack (Android) and VoiceOver (iPhone) speak the text the cursor passed over when moving by character or by word. On the computer, NVDA speaks the text at the position where the cursor lands. This add-on makes NVDA behave like the phone's screen reader: when you use the left and right arrows (character) or Ctrl+left and right arrows (word) in edit fields, it speaks exactly the text the cursor passed over.
 
-Shortcut to turn it on and off: **NVDA+Shift+F12 (Insert+Shift+F12 on the default keyboard layout)**. Turning it on plays two rising beeps; turning it off plays two falling beeps.
+Shortcut to turn it on and off: **NVDA+Shift+F12 (Insert+Shift+F12 on the default keyboard layout)**. Turning it on plays a high beep; turning it off plays a low beep.
 
 ---
 
 ## Instalação / Installation
 
-Baixe o arquivo `caretPassedText-0.1.2.nvda-addon` na página [Releases](https://github.com/zaorion/caretPassedText/releases/latest) e abra-o com o NVDA em execução.
-Download `caretPassedText-0.1.2.nvda-addon` from the [Releases](https://github.com/zaorion/caretPassedText/releases/latest) page and open it while NVDA is running.
+Baixe o arquivo `caretPassedText-0.1.3.nvda-addon` na página [Releases](https://github.com/zaorion/caretPassedText/releases/latest) e abra-o com o NVDA em execução.
+Download `caretPassedText-0.1.3.nvda-addon` from the [Releases](https://github.com/zaorion/caretPassedText/releases/latest) page and open it while NVDA is running.
 
 Para gerar o arquivo a partir do código / To build it from source: `powershell -File build.ps1` (o resultado fica em / output goes to `dist/`).
 
-Opções / Settings: NVDA → Preferências → Configurações → Caret passed text.
+Opções / Settings: NVDA → Preferências / Preferences → Configurações / Settings → Caret Passed Text (aka Careta).
+
+## Novidades / Changelog
+
+Veja o que mudou em cada versão / See what changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## Licença / License
 

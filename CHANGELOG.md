@@ -1,0 +1,55 @@
+# Histórico de versões / Changelog
+
+## 0.1.3
+
+### Português
+
+**Ctrl+setas agora param no lugar certo, como no TalkBack.**
+
+Nas versões anteriores, o NVDA já falava a palavra atravessada, mas o cursor ficava onde o Windows o colocava: no início da palavra seguinte. Isso atrapalhava a edição.
+
+Exemplo com a frase "o gato dorme" e o cursor antes do G:
+
+- **Antes:** Ctrl+seta direita falava "gato", mas o cursor parava depois do espaço, antes do D de "dorme". Ao apertar Backspace, o NVDA apagava o espaço, e não o O de "gato".
+- **Agora:** Ctrl+seta direita fala "gato" e o cursor para logo depois do O. Backspace apaga o O, exatamente como acontece ao deslizar para baixo no TalkBack.
+
+Voltando, com o cursor no fim de "gato", Ctrl+seta esquerda fala "gato" e o cursor para antes do G, como ao deslizar para cima no TalkBack. Daí em diante, o teclado do computador permite as duas escolhas:
+
+- **Backspace** apaga o que está antes do cursor: o espaço entre "o" e "gato".
+- **Delete** apaga o que está depois do cursor: o G.
+
+No TalkBack só existe a primeira opção. Como ele sempre apaga o que está antes do cursor, é preciso levar o cursor para depois do trecho que se quer apagar. Com o Careta, o NVDA no computador se comporta como no celular e ainda mantém o Delete como opção extra. Editar textos longos fica muito mais fácil.
+
+O comportamento anterior continua disponível. Para usá-lo, vá em Configurações, Caret Passed Text (aka Careta), Modo de palavras, opção "Só anunciar o texto atravessado".
+
+**Um bipe só ao ativar e desativar.** Antes, NVDA+Shift+F12 tocava dois bipes. Agora toca um bipe agudo ao ativar e um bipe grave ao desativar.
+
+**Novo nome de exibição:** Caret Passed Text (aka Careta). O nome interno continua `caretPassedText`, então a versão nova substitui a anterior sem precisar desinstalar nada.
+
+Testado no NVDA 2026.3.2, no Word e em outros campos de edição: navegação por caracteres e por palavras, ativação e desativação.
+
+### English
+
+**Control+arrows now stop in the right place, like TalkBack.**
+
+Earlier versions already spoke the word the caret passed over, but the caret stayed where Windows put it: at the start of the next word.
+
+Example with "o gato dorme" and the caret before the G:
+
+- **Before:** control+right arrow said "gato", but the caret landed after the space, before the D of "dorme". Backspace deleted the space, not the O of "gato".
+- **Now:** control+right arrow says "gato" and the caret lands right after the O. Backspace deletes the O, just like swiping down in TalkBack.
+
+Moving back from the end of "gato", control+left arrow says "gato" and the caret lands before the G, like swiping up in TalkBack. From there, Backspace deletes the space before the word and Delete deletes the G. TalkBack only offers the first option, so NVDA now behaves like the phone and still keeps Delete as an extra choice.
+
+The previous behaviour is still available in Settings, Caret Passed Text (aka Careta), Word mode, "Announce passed text only".
+
+**A single beep when turning the add-on on and off.** NVDA+Shift+F12 now plays one high beep when turning on and one low beep when turning off. Before, it played two beeps.
+
+**New display name:** Caret Passed Text (aka Careta). The internal name is still `caretPassedText`, so the new version replaces the previous one without uninstalling.
+
+Tested with NVDA 2026.3.2 in Word and other edit fields: character and word navigation, turning the add-on on and off.
+
+## 0.1.2
+
+- Atalho dedicado NVDA+Shift+F12 para ativar e desativar, com feedback sonoro. / Dedicated NVDA+Shift+F12 shortcut to turn the add-on on and off, with sound feedback.
+- Créditos de autoria para zaorion. / Authorship credits for zaorion.

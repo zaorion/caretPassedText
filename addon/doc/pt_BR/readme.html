@@ -2,11 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Texto atravessado pelo cursor (caretPassedText)</title>
+<title>Caret Passed Text (aka Careta)</title>
 </head>
 <body>
-<h1 id="texto-atravessado-pelo-cursor-caretpassedtext">Texto atravessado pelo cursor (caretPassedText)</h1>
-<p>Versão 0.1.0. Versão de teste: <strong>ainda não foi verificada no Windows com o NVDA</strong>.</p>
+<h1 id="texto-atravessado-pelo-cursor">Caret Passed Text (aka Careta)</h1>
+<p>Versão 0.1.3.</p>
 <h2 id="o-que-o-complemento-faz">O que o complemento faz</h2>
 <p>Por padrão, quando você move o cursor do sistema (o cursor de edição) com as setas, o NVDA fala o que está <strong>na posição de chegada</strong>, à direita do cursor. Este complemento muda isso em campos de edição: o NVDA passa a falar <strong>o texto que o cursor atravessou</strong>, como faz o TalkBack.</p>
 <p>Exemplo com a palavra "casa" e o cursor antes do C:</p>
@@ -14,7 +14,7 @@
 <li>Seta direita: o cursor vai para depois do C e o NVDA fala "c". Backspace apaga o C.</li>
 <li>Seta esquerda em seguida: o cursor volta para antes do C e o NVDA fala "c" de novo. Delete apaga o C.</li>
 </ul>
-<p>O complemento só muda <strong>o que é falado</strong>. Quem move o cursor continua sendo o aplicativo. Inserção, seleção e exclusão de texto não são alteradas. A única exceção é o modo experimental de palavras, explicado abaixo.</p>
+<p>O complemento só muda <strong>o que é falado</strong>. Quem move o cursor continua sendo o aplicativo. Inserção, seleção e exclusão de texto não são alteradas. A única exceção é o movimento por palavras, explicado abaixo.</p>
 <h2 id="onde-ele-atua">Onde ele atua</h2>
 <ul>
 <li>Setas esquerda e direita, sem outras teclas: caracteres.</li>
@@ -39,10 +39,10 @@
 <h2 id="modos-de-palavras">Modos de palavras</h2>
 <p>Ctrl+seta para nas posições escolhidas por cada aplicativo. No Bloco de Notas, por exemplo, Ctrl+seta direita leva ao <strong>início da próxima palavra</strong>, não ao fim da palavra atual. Por isso existem dois modos:</p>
 <ol>
-<li><strong>Só anunciar o texto atravessado (padrão).</strong> O aplicativo move o cursor como sempre e o NVDA fala o trecho percorrido. No exemplo "casa azul", com o cursor no início, Ctrl+seta direita fala "casa", mas o cursor fica antes do A de "azul", depois do espaço. <strong>A fala corresponde ao trecho atravessado, mas o cursor fica onde o aplicativo decidir</strong>, o que nem sempre é a posição do TalkBack.</li>
-<li><strong>Ir ao início ou fim da palavra, como no TalkBack (experimental).</strong> A tecla Ctrl+seta <strong>não é enviada</strong> ao aplicativo. O complemento calcula a posição e pede ao campo que coloque o cursor lá. Ao avançar, o cursor fica no fim da palavra. Ao voltar, fica no início. Espaços e pontuação entre palavras são pulados, mas entram no trecho falado, conforme o seu nível de símbolos. Se o campo não aceitar o pedido, o complemento envia a tecla normal e usa o modo 1.</li>
+<li><strong>Ir ao início ou fim da palavra, como no TalkBack (padrão).</strong> A tecla Ctrl+seta <strong>não é enviada</strong> ao aplicativo. O complemento calcula a posição e pede ao campo que coloque o cursor lá. Ao avançar, o cursor fica no fim da palavra. Ao voltar, fica no início. No exemplo "casa azul", com o cursor no início, Ctrl+seta direita fala "casa" e o cursor fica logo depois do A final de "casa": Backspace apaga esse A. Espaços e pontuação entre palavras são pulados, mas entram no trecho falado, conforme o seu nível de símbolos. Se o campo não aceitar o pedido, o complemento envia a tecla normal e usa o modo 2.</li>
+<li><strong>Só anunciar o texto atravessado.</strong> O aplicativo move o cursor como sempre e o NVDA fala o trecho percorrido. No mesmo exemplo, Ctrl+seta direita fala "casa", mas o cursor fica antes do A de "azul", depois do espaço. <strong>A fala corresponde ao trecho atravessado, mas o cursor fica onde o aplicativo decidir.</strong></li>
 </ol>
-<p>No modo 2, uma palavra é formada por letras e números de qualquer alfabeto, sublinhado, acentos, emojis e apóstrofo entre letras, como em "d'água". O hífen separa palavras: "guarda-chuva" conta como duas. Essa definição é do complemento e pode ser diferente da usada pelo aplicativo em Ctrl+Backspace e Ctrl+Delete, que continuam nativos.</p>
+<p>No modo 1, uma palavra é formada por letras e números de qualquer alfabeto, sublinhado, acentos, emojis e apóstrofo entre letras, como em "d'água". O hífen separa palavras: "guarda-chuva" conta como duas. Essa definição é do complemento e pode ser diferente da usada pelo aplicativo em Ctrl+Backspace e Ctrl+Delete, que continuam nativos.</p>
 <h2 id="caracteres-acentuados-compostos-e-emojis">Caracteres acentuados, compostos e emojis</h2>
 <p>O complemento fala exatamente o trecho que o aplicativo atravessou. Por isso, o que conta como "um caractere" depende do aplicativo:</p>
 <ul>
@@ -52,7 +52,7 @@
 </ul>
 <h2 id="configuracao">Configuração</h2>
 <p>Os nomes de menus citados neste guia seguem a tradução brasileira do NVDA e podem variar um pouco entre versões.</p>
-<p>Abra o menu do NVDA com NVDA+N, entre em Preferências e depois em Configurações. Na lista de categorias, escolha "Texto atravessado pelo cursor". As opções são:</p>
+<p>Abra o menu do NVDA com NVDA+N, entre em Preferências e depois em Configurações. Na lista de categorias, escolha "Caret Passed Text (aka Careta)". As opções são:</p>
 <ul>
 <li>Ativar o anúncio do texto atravessado pelo cursor.</li>
 <li>Aplicar a caracteres.</li>
@@ -62,10 +62,10 @@
 </ul>
 <p>As opções respeitam os perfis de configuração do NVDA.</p>
 <h2 id="comandos">Comandos</h2>
-<p>O comando de ativar e desativar o complemento tem atalho dedicado: <strong>NVDA+Shift+F12 (Insert+Shift+F12 no teclado padrão)</strong>. Ao ativar, tocam dois bipes subindo; ao desativar, dois bipes descendo. Os demais comandos não vêm com tecla definida. Para atribuir uma, ou trocar o atalho padrão:</p>
+<p>O comando de ativar e desativar o complemento tem atalho dedicado: <strong>NVDA+Shift+F12 (Insert+Shift+F12 no teclado padrão)</strong>. Ao ativar, toca um bipe agudo; ao desativar, um bipe grave. Os demais comandos não vêm com tecla definida. Para atribuir uma, ou trocar o atalho padrão:</p>
 <ol>
 <li>Pressione NVDA+N, entre em Preferências e depois em "Definir comandos".</li>
-<li>Procure a categoria "Texto atravessado pelo cursor". Você também pode digitar no campo de filtro.</li>
+<li>Procure a categoria "Caret Passed Text (aka Careta)". Você também pode digitar no campo de filtro.</li>
 <li>Escolha um comando, ative o botão "Adicionar" e pressione o atalho desejado. Se o atalho já for usado, o NVDA avisa na própria lista.</li>
 <li>Ative "OK".</li>
 </ol>
@@ -86,8 +86,8 @@
 <p>O complemento não grava texto no log, não envia dados pela internet e não tem telemetria. O log de depuração registra apenas mensagens técnicas, sem o conteúdo dos campos.</p>
 <h2 id="desativar-ou-remover">Desativar ou remover</h2>
 <ul>
-<li><strong>Temporariamente:</strong> use o comando de ativar e desativar, se tiver atribuído um, ou desmarque "Ativar" nas configurações. O NVDA volta ao comportamento padrão na hora.</li>
-<li><strong>Desativar o complemento:</strong> pressione NVDA+N, entre em Ferramentas e depois em "Loja de complementos". Na aba de complementos instalados, escolha "Texto atravessado pelo cursor", abra o menu de ações com a tecla Aplicativos ou Shift+F10 e escolha "Desativar". Reinicie o NVDA quando ele pedir.</li>
+<li><strong>Temporariamente:</strong> pressione NVDA+Shift+F12 ou desmarque "Ativar" nas configurações. O NVDA volta ao comportamento padrão na hora.</li>
+<li><strong>Desativar o complemento:</strong> pressione NVDA+N, entre em Ferramentas e depois em "Loja de complementos". Na aba de complementos instalados, escolha "Caret Passed Text (aka Careta)", abra o menu de ações com a tecla Aplicativos ou Shift+F10 e escolha "Desativar". Reinicie o NVDA quando ele pedir.</li>
 <li><strong>Remover:</strong> no mesmo menu de ações, escolha "Remover" e reinicie o NVDA.</li>
 <li><strong>Se o NVDA ficar difícil de usar:</strong> reinicie o NVDA com os complementos desativados. Pressione NVDA+Q, escolha na caixa de combinação a opção de reiniciar com os complementos desativados e confirme. Depois desative ou remova este complemento pela Loja de complementos.</li>
 </ul>

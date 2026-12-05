@@ -49,13 +49,13 @@ CONFIG_SECTION = "caretPassedText"
 
 WORD_MODE_ANNOUNCE = "announce"
 WORD_MODE_MOVE = "move"
-WORD_MODES = (WORD_MODE_ANNOUNCE, WORD_MODE_MOVE)
+WORD_MODES = (WORD_MODE_MOVE, WORD_MODE_ANNOUNCE)
 
 confspec = {
 	"enabled": "boolean(default=True)",
 	"characters": "boolean(default=True)",
 	"words": "boolean(default=True)",
-	"wordMode": f"option({', '.join(repr(m) for m in WORD_MODES)}, default={WORD_MODE_ANNOUNCE!r})",
+	"wordMode": f"option({', '.join(repr(m) for m in WORD_MODES)}, default={WORD_MODE_MOVE!r})",
 	"reportBoundaries": "boolean(default=True)",
 }
 
@@ -65,16 +65,13 @@ MAX_PASSED_TEXT_LENGTH = 500
 
 #: Categoria dos comandos na caixa de diálogo "Definir comandos" do NVDA.
 # Translators: Category of the add-on commands in the Input gestures dialog.
-SCRIPT_CATEGORY = _("Caret passed text")
+SCRIPT_CATEGORY = _("Caret Passed Text (aka Careta)")
 
 
 def playToggleSound(enabled: bool):
-	"""Feedback sonoro: dois bipes subindo ao ativar, descendo ao desativar."""
+	"""Feedback sonoro: um bipe agudo ao ativar e um bipe grave ao desativar."""
 	try:
-		first, second = (440, 880) if enabled else (880, 440)
-		tones.beep(first, 60)
-		# O segundo bipe começa depois do primeiro terminar.
-		wx.CallLater(80, tones.beep, second, 60)
+		tones.beep(880 if enabled else 440, 80)
 	except Exception:
 		log.debug("caretPassedText: falha ao tocar o som de ativação", exc_info=True)
 
@@ -91,7 +88,7 @@ def _wordModeLabels():
 		# Translators: Word mode in which NVDA only changes what is announced.
 		WORD_MODE_ANNOUNCE: _("Announce passed text only (application moves the caret)"),
 		# Translators: Word mode in which the add-on moves the caret like TalkBack.
-		WORD_MODE_MOVE: _("Move to word start or end, like TalkBack (experimental)"),
+		WORD_MODE_MOVE: _("Move to word start or end, like TalkBack"),
 	}
 
 
@@ -268,7 +265,7 @@ class CaretPassedTextEditable(editableText.EditableText):
 		except Exception:
 			log.debug("caretPassedText: falha ao falar o trecho atravessado", exc_info=True)
 
-	# --- Modo de palavras parecido com o TalkBack (experimental) -----------------
+	# --- Modo de palavras parecido com o TalkBack (padrão) ----------------------
 
 	def _caretPassedText_talkBackWordMove(self, gesture, direction):
 		"""Posiciona o cursor no fim (avançando) ou início (voltando) da palavra.
@@ -344,7 +341,7 @@ class _Fallback(Exception):
 
 class CaretPassedTextSettingsPanel(SettingsPanel):
 	# Translators: Title of the add-on settings panel.
-	title = _("Caret passed text")
+	title = _("Caret Passed Text (aka Careta)")
 
 	def makeSettings(self, settingsSizer):
 		helper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
@@ -392,7 +389,7 @@ class CaretPassedTextSettingsPanel(SettingsPanel):
 		conf["characters"] = self.charactersCheckBox.GetValue()
 		conf["words"] = self.wordsCheckBox.GetValue()
 		index = self.wordModeChoice.GetSelection()
-		conf["wordMode"] = WORD_MODES[index] if 0 <= index < len(WORD_MODES) else WORD_MODE_ANNOUNCE
+		conf["wordMode"] = WORD_MODES[index] if 0 <= index < len(WORD_MODES) else WORD_MODE_MOVE
 		conf["reportBoundaries"] = self.boundariesCheckBox.GetValue()
 
 

@@ -1,0 +1,71 @@
+# Tradução em português do Brasil do complemento caretPassedText.
+# Distribuída sob a mesma licença do complemento (GPL versão 2 ou posterior).
+
+msgid ""
+msgstr "Project-Id-Version: caretPassedText 0.1.3\nLanguage: pt_BR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "&Enable announcement of text passed by the caret"
+msgstr "&Ativar o anúncio do texto atravessado pelo cursor"
+
+msgid "Announce passed text only (application moves the caret)"
+msgstr "Só anunciar o texto atravessado (o aplicativo move o cursor)"
+
+msgid "Apply to &characters (left and right arrows)"
+msgstr "Aplicar a &caracteres (setas esquerda e direita)"
+
+msgid "Apply to &words (control+left and right arrows)"
+msgstr "Aplicar a &palavras (Ctrl+setas esquerda e direita)"
+
+msgid "Caret Passed Text (aka Careta)"
+msgstr "Caret Passed Text (aka Careta)"
+
+msgid "Caret passed text off"
+msgstr "Texto atravessado desativado"
+
+msgid "Caret passed text on"
+msgstr "Texto atravessado ativado"
+
+msgid "Move to word start or end, like TalkBack"
+msgstr "Ir ao início ou fim da palavra, como no TalkBack"
+
+msgid "Opens the settings of the caret passed text add-on"
+msgstr "Abre as configurações do complemento Caret Passed Text (aka Careta)"
+
+msgid "Passed characters off"
+msgstr "Caracteres atravessados desativados"
+
+msgid "Passed characters on"
+msgstr "Caracteres atravessados ativados"
+
+msgid "Passed words off"
+msgstr "Palavras atravessadas desativadas"
+
+msgid "Passed words on"
+msgstr "Palavras atravessadas ativadas"
+
+msgid "Report &start and end when the caret cannot move"
+msgstr "Anunciar &início e fim quando o cursor não puder se mover"
+
+msgid "Switches the word mode between announce only and TalkBack-like movement"
+msgstr "Alterna o modo de palavras entre só anunciar e mover como no TalkBack"
+
+msgid "Turns announcement of text passed by the caret on or off"
+msgstr "Ativa ou desativa o anúncio do texto atravessado pelo cursor"
+
+msgid "Turns passed text for characters on or off"
+msgstr "Ativa ou desativa o texto atravessado para caracteres"
+
+msgid "Turns passed text for words on or off"
+msgstr "Ativa ou desativa o texto atravessado para palavras"
+
+msgid "Word &mode:"
+msgstr "&Modo de palavras:"
+
+msgid "end"
+msgstr "fim"
+
+msgid "line break"
+msgstr "quebra de linha"
+
+msgid "start"
+msgstr "início"
