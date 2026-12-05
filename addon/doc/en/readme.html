@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Caret passed text (caretPassedText)</title>
+</head>
+<body>
+<h1 id="caret-passed-text-caretpassedtext">Caret passed text (caretPassedText)</h1>
+<p>Version 0.1.0. Test release: <strong>not yet verified on Windows with NVDA</strong>.</p>
+<p>In edit fields, NVDA normally speaks the text at the caret's arrival position. With this add-on, the left and right arrows and control+left and right arrows speak <strong>the text the caret passed over</strong>, as TalkBack does. For example, with the caret before "c" in "casa", right arrow says "c" and backspace then deletes that "c".</p>
+<ul>
+<li>Only plain left/right arrows (characters) and control+left/right arrows (words) are changed. Selection, Home/End, up/down arrows, backspace and delete are unchanged.</li>
+<li>It does not act in browse mode, password fields, terminals, or when text is selected. On any error it falls back to standard NVDA behaviour.</li>
+<li>Word mode "announce only" (default) keeps the application's caret movement. The experimental TalkBack-like mode does not send control+arrow to the application. It places the caret at the end of the word when moving forward and at the start when moving back, using updateCaret. If the field rejects that, it falls back to the native key.</li>
+<li>Settings: NVDA menu &gt; Preferences &gt; Settings &gt; "Caret passed text". NVDA+Shift+F12 (Insert+Shift+F12 on the default keyboard layout) turns the add-on on (rising beep) or off (falling beep). Other commands have no default gestures. Assign them in Input gestures, under the "Caret passed text" category.</li>
+<li>With WordNav active, WordNav handles control+arrows and only the character part of this add-on applies.</li>
+<li>No text is logged or transmitted.</li>
+</ul>
+<p>License: GNU GPL version 2 or later. See COPYING.txt.</p>
+</body>
+</html>
