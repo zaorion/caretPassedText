@@ -1,0 +1,29 @@
+# caretPassedText — Texto atravessado pelo cursor
+
+Criado por **Zaorion** ([github.com/zaorion](https://github.com/zaorion)).
+
+Complemento para o leitor de telas NVDA. No celular, o TalkBack (Android) e o VoiceOver (iPhone) falam o texto que o cursor atravessou ao andar por caractere ou por palavra. No computador, o NVDA fala o texto que fica na posição de chegada do cursor. Este complemento faz o NVDA se comportar como o leitor de telas do celular: ao usar as setas esquerda e direita (caractere) ou Ctrl+setas esquerda e direita (palavra) em campos de edição, ele fala exatamente o trecho que o cursor atravessou.
+
+Atalho para ativar e desativar: **NVDA+Shift+F12 (Insert+Shift+F12 no teclado padrão)**. Ao ativar, tocam dois bipes subindo; ao desativar, dois bipes descendo.
+
+# caretPassedText — Caret passed text
+
+Created by **Zaorion** ([github.com/zaorion](https://github.com/zaorion)).
+
+An add-on for the NVDA screen reader. On mobile phones, TalkBack (Android) and VoiceOver (iPhone) speak the text the cursor passed over when moving by character or by word. On the computer, NVDA speaks the text at the position where the cursor lands. This add-on makes NVDA behave like the phone's screen reader: when you use the left and right arrows (character) or Ctrl+left and right arrows (word) in edit fields, it speaks exactly the text the cursor passed over.
+
+Shortcut to turn it on and off: **NVDA+Shift+F12 (Insert+Shift+F12 on the default keyboard layout)**. Turning it on plays two rising beeps; turning it off plays two falling beeps.
+
+---
+
+## Instalação / Installation
+
+Abra o arquivo `caretPassedText-0.1.2.nvda-addon` com o NVDA em execução.
+Open the file `caretPassedText-0.1.2.nvda-addon` while NVDA is running.
+
+Opções / Settings: NVDA → Preferências → Configurações → Caret passed text.
+
+## Licença / License
+
+GNU General Public License versão 2 ou posterior / version 2 or later. Veja / see `addon/COPYING.txt`.
+
