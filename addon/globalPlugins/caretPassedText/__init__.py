@@ -1,6 +1,6 @@
 # -*- coding: UTF-8 -*-
 # caretPassedText: anuncia o texto atravessado pelo cursor do sistema.
-# Copyright (C) 2026 zaorion (https://github.com/zaorion)
+# Copyright (C) 2026 Bruno da Costa Pinheiro (Zaori), https://github.com/zaorion
 # Este arquivo é distribuído sob a GNU General Public License versão 2 ou posterior.
 # Consulte o arquivo COPYING.txt para mais detalhes.
 
