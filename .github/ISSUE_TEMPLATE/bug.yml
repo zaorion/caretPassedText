@@ -1,0 +1,37 @@
+name: Relatar um problema / Report a bug
+description: Algo não funciona como esperado. / Something does not work as expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu? / What happened?
+      description: O que o NVDA falou e o que você esperava ouvir. / What NVDA said and what you expected to hear.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir / Steps to reproduce
+      description: "Exemplo: no Bloco de Notas, digite Bruno, coloque o cursor entre R e U, pressione Delete. / Example: in Notepad, type Bruno, put the caret between R and U, press Delete."
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Programa / Application
+      description: "Exemplo: Word, Chrome, PowerShell. / Example: Word, Chrome, PowerShell."
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versões / Versions
+      description: "Versão do complemento, do NVDA e do Windows. Exemplo: 1.0.0, NVDA 2026.3, Windows 11. / Add-on, NVDA and Windows versions."
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Mais informações / Additional information
+      description: Configurações do complemento que você mudou, outros complementos instalados etc. / Add-on settings you changed, other add-ons installed, etc.

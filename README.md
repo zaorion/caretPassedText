@@ -29,6 +29,13 @@ Opções / Settings: NVDA → Preferências / Preferences → Configurações / 
 
 Veja o que mudou em cada versão / See what changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
+## Problemas e sugestões / Issues and feedback
+
+- Encontrou um problema? Abra um relato em [Issues](https://github.com/zaorion/caretPassedText/issues/new/choose).
+  Found a bug? Open a report in [Issues](https://github.com/zaorion/caretPassedText/issues/new/choose).
+- Ideias, dúvidas e opiniões: [Discussions](https://github.com/zaorion/caretPassedText/discussions).
+  Ideas, questions and opinions: [Discussions](https://github.com/zaorion/caretPassedText/discussions).
+
 ## Licença / License
 
 GNU General Public License versão 2 ou posterior / version 2 or later. Veja / see `addon/COPYING.txt`.
