@@ -26,6 +26,7 @@ Funcionamento resumido:
 """
 
 import addonHandler
+import braille
 import config
 import controlTypes
 import editableText
@@ -158,6 +159,16 @@ class CaretPassedTextEditable(editableText.EditableText):
 		else:
 			self._caretPassedText_nativeMove(gesture, textInfos.UNIT_WORD, direction)
 
+	def script_caret_deleteCharacter(self, gesture):
+		if getattr(gesture, "modifierNames", None) or not getConf("characters") or not self._caretPassedText_isUsable():
+			return super().script_caret_deleteCharacter(gesture)
+		self._caretPassedText_delete(gesture, textInfos.UNIT_CHARACTER)
+
+	def script_caret_deleteWord(self, gesture):
+		if not getConf("words") or not self._caretPassedText_isUsable():
+			return super().script_caret_deleteWord(gesture)
+		self._caretPassedText_delete(gesture, textInfos.UNIT_WORD)
+
 	# Preserva o comportamento do NVDA de retomar a leitura contínua, se houver.
 	script_caret_moveByCharacter.resumeSayAllMode = getattr(
 		editableText.EditableText.script_caret_moveByCharacter, "resumeSayAllMode", None,
@@ -274,6 +285,73 @@ class CaretPassedTextEditable(editableText.EditableText):
 				speech.speakTextInfo(passed, unit=unit, reason=controlTypes.OutputReason.CARET)
 		except Exception:
 			log.debug("caretPassedText: falha ao falar o trecho atravessado", exc_info=True)
+
+	# --- Delete e Ctrl+Delete: falar o que foi apagado, como o Backspace -------
+
+	def _caretPassedText_delete(self, gesture, unit):
+		"""Fala o trecho apagado à frente do cursor, e não o que ficou no lugar.
+
+		O NVDA já faz assim no Backspace; no Delete ele fala o caractere que chegou
+		à posição do cursor, o que parece indicar que a letra errada foi apagada.
+		"""
+		try:
+			if self._caretPassedText_hasSelection():
+				raise _Fallback()
+			caret = self.makeTextInfo(textInfos.POSITION_CARET)
+			caret.collapse()
+			bookmark = caret.bookmark
+			probe = caret.copy()
+			if probe.move(textInfos.UNIT_CHARACTER, 1) == 0:
+				# Fim do texto: nada a apagar; o NVDA cuida do anúncio.
+				raise _Fallback()
+			chunk = caret.copy()
+			if unit == textInfos.UNIT_WORD:
+				chunk.expand(textInfos.UNIT_WORD)
+				chunk.setEndPoint(caret, "startToStart")
+			else:
+				chunk.setEndPoint(probe, "endToStart")
+			deleted = (chunk.text or "").replace("\r\n", "\n")
+			wordInfo = caret.copy()
+			wordInfo.expand(textInfos.UNIT_WORD)
+			origWord = wordInfo.text
+		except Exception as e:
+			if not isinstance(e, _Fallback):
+				log.debug("caretPassedText: Delete indisponível; usando comportamento padrão", exc_info=True)
+			if unit == textInfos.UNIT_CHARACTER:
+				return super().script_caret_deleteCharacter(gesture)
+			return super().script_caret_deleteWord(gesture)
+		if not deleted or len(deleted) > MAX_PASSED_TEXT_LENGTH:
+			if unit == textInfos.UNIT_CHARACTER:
+				return super().script_caret_deleteCharacter(gesture)
+			return super().script_caret_deleteWord(gesture)
+
+		# A partir daqui a tecla é enviada exatamente uma vez.
+		gesture.send()
+		try:
+			changed, newInfo = self._hasCaretMoved(bookmark, origWord=origWord)
+		except Exception:
+			changed, newInfo = False, None
+		if not changed:
+			# Nada mudou (campo somente leitura, aplicativo lento): anúncio padrão.
+			if newInfo is not None or not isScriptWaiting():
+				self._caretScriptPostMovedHelper(unit, gesture, newInfo)
+			return
+		self._caretScriptPostMovedHelper(None, gesture, newInfo)
+		try:
+			braille.handler.handleCaretMove(self)
+		except Exception:
+			pass
+		if isScriptWaiting():
+			return
+		try:
+			if textLogic.isLineBreakOnly(deleted):
+				speech.speakMessage(_("line break"))
+			elif len(deleted) > 1:
+				speech.speakMessage(deleted)
+			else:
+				speech.speakSpelling(deleted)
+		except Exception:
+			log.debug("caretPassedText: falha ao falar o trecho apagado", exc_info=True)
 
 	# --- Modo de palavras parecido com o TalkBack (padrão) ----------------------
 

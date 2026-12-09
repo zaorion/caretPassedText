@@ -1,6 +1,8 @@
 # Histórico de versões / Changelog
 
-## 0.1.4
+## 1.0.0
+
+Primeira versão estável. / First stable version.
 
 ### Português
 
@@ -10,6 +12,8 @@ No terminal, Ctrl+setas usam sempre o modo "só anunciar": o NVDA não consegue 
 
 **Nova opção:** "Aplicar em terminais", ligada por padrão, para quem preferir o comportamento padrão do NVDA no terminal.
 
+**Delete agora fala o que foi apagado, como o Backspace.** Antes, o Backspace falava a letra apagada, mas o Delete falava a letra que vinha para o lugar dela. Exemplo com "Bruno" e o cursor entre o R e o U: o Delete apagava o U, mas o NVDA falava "n", o que fazia parecer que a letra errada tinha sido apagada. Agora o NVDA fala "u". O mesmo vale para Ctrl+Delete, que fala a palavra apagada.
+
 ### English
 
 **Now works in terminals.** Earlier versions skipped Command Prompt, PowerShell and Windows Terminal on purpose, so the add-on seemed missing in command line programs such as Claude Code. Left and right arrows now speak the passed character in terminals too.
@@ -17,6 +21,8 @@ No terminal, Ctrl+setas usam sempre o modo "só anunciar": o NVDA não consegue 
 In terminals, control+arrows always use "announce only": NVDA cannot place the caret in a console, so the key goes to the terminal (which decides where the caret lands) and NVDA speaks the passed text.
 
 **New setting:** "Apply in terminals", on by default.
+
+**Delete now speaks the deleted text, like backspace.** Backspace already spoke the deleted letter, but delete spoke the letter that moved into its place. With "Bruno" and the caret between R and U, delete removed the U but NVDA said "n", as if the wrong letter had been deleted. Now NVDA says "u". Control+delete speaks the deleted word.
 
 ## 0.1.3
 

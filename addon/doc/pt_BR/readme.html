@@ -6,7 +6,7 @@
 </head>
 <body>
 <h1 id="texto-atravessado-pelo-cursor">Caret Passed Text (aka Careta)</h1>
-<p>Versão 0.1.4.</p>
+<p>Versão 1.0.0.</p>
 <h2 id="o-que-o-complemento-faz">O que o complemento faz</h2>
 <p>Por padrão, quando você move o cursor do sistema (o cursor de edição) com as setas, o NVDA fala o que está <strong>na posição de chegada</strong>, à direita do cursor. Este complemento muda isso em campos de edição: o NVDA passa a falar <strong>o texto que o cursor atravessou</strong>, como faz o TalkBack.</p>
 <p>Exemplo com a palavra "casa" e o cursor antes do C:</p>
@@ -24,7 +24,7 @@
 </ul>
 <p>Ele <strong>não</strong> atua em:</p>
 <ul>
-<li>Shift+setas (seleção), Home, End, setas para cima e para baixo, Backspace e Delete. Esses comandos seguem o padrão do NVDA.</li>
+<li>Shift+setas (seleção), Home, End, setas para cima e para baixo e Backspace. Esses comandos seguem o padrão do NVDA.</li>
 <li>Páginas em modo de navegação. Nesse modo, as setas são tratadas pelo NVDA, não pelo campo.</li>
 <li>Campos de senha. Nesses campos o NVDA continua com o comportamento padrão e o complemento não lê nada.</li>
 <li>Situações em que já existe texto selecionado. A seta só desfaz a seleção, e o NVDA fala como de costume.</li>
@@ -32,6 +32,7 @@
 <h2 id="anuncios-especiais">Anúncios especiais</h2>
 <ul>
 <li>Ao atravessar uma quebra de linha, o NVDA fala "quebra de linha".</li>
+<li>Delete e Ctrl+Delete falam o que foi apagado, como o Backspace já faz. Exemplo: em "Bruno", com o cursor entre o R e o U, Delete apaga o U e o NVDA fala "u", e não o N que veio para o lugar.</li>
 <li>Se o cursor não puder se mover porque está no início ou no fim do texto, o NVDA fala "início" ou "fim". Esses avisos podem ser desligados nas configurações.</li>
 <li>Ao atravessar só espaços por palavra, o NVDA fala "espaço".</li>
 <li>Se o aplicativo demorar a responder ou não informar o cursor, o NVDA usa o anúncio padrão.</li>

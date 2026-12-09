@@ -18,8 +18,8 @@ Shortcut to turn it on and off: **NVDA+Shift+F12 (Insert+Shift+F12 on the defaul
 
 ## Instalação / Installation
 
-Baixe o arquivo `caretPassedText-0.1.4.nvda-addon` na página [Releases](https://github.com/zaorion/caretPassedText/releases/latest) e abra-o com o NVDA em execução.
-Download `caretPassedText-0.1.4.nvda-addon` from the [Releases](https://github.com/zaorion/caretPassedText/releases/latest) page and open it while NVDA is running.
+Baixe o arquivo `caretPassedText-1.0.0.nvda-addon` na página [Releases](https://github.com/zaorion/caretPassedText/releases/latest) e abra-o com o NVDA em execução.
+Download `caretPassedText-1.0.0.nvda-addon` from the [Releases](https://github.com/zaorion/caretPassedText/releases/latest) page and open it while NVDA is running.
 
 Para gerar o arquivo a partir do código / To build it from source: `powershell -File build.ps1` (o resultado fica em / output goes to `dist/`).
 
