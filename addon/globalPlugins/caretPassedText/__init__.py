@@ -25,7 +25,10 @@ Funcionamento resumido:
 * Nenhum texto é gravado no log, transmitido ou armazenado.
 """
 
+import time
+
 import addonHandler
+import api
 import braille
 import config
 import controlTypes
@@ -61,11 +64,16 @@ confspec = {
 	"wordMode": f"option({', '.join(repr(m) for m in WORD_MODES)}, default={WORD_MODE_MOVE!r})",
 	"reportBoundaries": "boolean(default=True)",
 	"terminals": "boolean(default=True)",
+	"announceDeleted": "boolean(default=True)",
 }
 
 #: Acima deste tamanho o trecho atravessado não é falado; usa-se o anúncio padrão.
 #: Protege contra controles que informam saltos inesperados do cursor.
 MAX_PASSED_TEXT_LENGTH = 500
+
+#: Seleções apagadas com até este tamanho, numa linha só, são faladas por inteiro;
+#: acima disso fala-se apenas "trecho apagado".
+MAX_DELETED_SELECTION_SPOKEN = 100
 
 #: Categoria dos comandos na caixa de diálogo "Definir comandos" do NVDA.
 # Translators: Category of the add-on commands in the Input gestures dialog.
@@ -159,15 +167,47 @@ class CaretPassedTextEditable(editableText.EditableText):
 		else:
 			self._caretPassedText_nativeMove(gesture, textInfos.UNIT_WORD, direction)
 
+	def _caretPassedText_canAnnounceDeleted(self) -> bool:
+		return bool(getConf("announceDeleted")) and self._caretPassedText_isUsable()
+
+	def _caretPassedText_selection(self):
+		"""Seleção atual não vazia, ou None (sem seleção ou impossível verificar)."""
+		try:
+			sel = self.makeTextInfo(textInfos.POSITION_SELECTION)
+			return None if sel.isCollapsed else sel
+		except Exception:
+			return None
+
+	def script_caret_backspaceCharacter(self, gesture):
+		sel = self._caretPassedText_selection() if self._caretPassedText_canAnnounceDeleted() else None
+		if sel is None:
+			# Sem seleção, o NVDA já fala o caractere apagado.
+			return super().script_caret_backspaceCharacter(gesture)
+		self._caretPassedText_deleteSelection(gesture, sel)
+
+	def script_caret_backspaceWord(self, gesture):
+		sel = self._caretPassedText_selection() if self._caretPassedText_canAnnounceDeleted() else None
+		if sel is None:
+			return super().script_caret_backspaceWord(gesture)
+		self._caretPassedText_deleteSelection(gesture, sel)
+
 	def script_caret_deleteCharacter(self, gesture):
-		if getattr(gesture, "modifierNames", None) or not getConf("characters") or not self._caretPassedText_isUsable():
+		if getattr(gesture, "modifierNames", None) or not self._caretPassedText_canAnnounceDeleted():
 			return super().script_caret_deleteCharacter(gesture)
-		self._caretPassedText_delete(gesture, textInfos.UNIT_CHARACTER)
+		sel = self._caretPassedText_selection()
+		if sel is not None:
+			self._caretPassedText_deleteSelection(gesture, sel)
+		else:
+			self._caretPassedText_delete(gesture, textInfos.UNIT_CHARACTER)
 
 	def script_caret_deleteWord(self, gesture):
-		if not getConf("words") or not self._caretPassedText_isUsable():
+		if not self._caretPassedText_canAnnounceDeleted():
 			return super().script_caret_deleteWord(gesture)
-		self._caretPassedText_delete(gesture, textInfos.UNIT_WORD)
+		sel = self._caretPassedText_selection()
+		if sel is not None:
+			self._caretPassedText_deleteSelection(gesture, sel)
+		else:
+			self._caretPassedText_delete(gesture, textInfos.UNIT_WORD)
 
 	# Preserva o comportamento do NVDA de retomar a leitura contínua, se houver.
 	script_caret_moveByCharacter.resumeSayAllMode = getattr(
@@ -353,6 +393,65 @@ class CaretPassedTextEditable(editableText.EditableText):
 		except Exception:
 			log.debug("caretPassedText: falha ao falar o trecho apagado", exc_info=True)
 
+	def _caretPassedText_waitSelectionGone(self) -> bool:
+		"""Espera o aplicativo apagar a seleção. False se não apagou a tempo."""
+		timeout = config.conf["editableText"]["caretMoveTimeoutMs"] / 1000
+		timeout *= getattr(self, "_caretMovementTimeoutMultiplier", 1)
+		start = time.time()
+		while True:
+			if isScriptWaiting():
+				return False
+			api.processPendingEvents(processEventQueue=False)
+			try:
+				if self.makeTextInfo(textInfos.POSITION_SELECTION).isCollapsed:
+					return True
+			except Exception:
+				pass
+			if time.time() - start >= timeout:
+				return False
+			time.sleep(0.01)
+
+	def _caretPassedText_deleteSelection(self, gesture, sel):
+		"""Apaga a seleção e fala o texto apagado (ou "trecho apagado", se longo)."""
+		try:
+			text = (sel.text or "").replace("\r\n", "\n")
+		except Exception:
+			text = ""
+		gesture.send()
+		if not self._caretPassedText_waitSelectionGone():
+			# Não dá para saber se apagou: melhor não falar nada enganoso.
+			return
+		try:
+			newInfo = self.makeTextInfo(textInfos.POSITION_CARET)
+		except Exception:
+			newInfo = None
+		self._caretScriptPostMovedHelper(None, gesture, newInfo)
+		try:
+			braille.handler.handleCaretMove(self)
+		except Exception:
+			pass
+		if isScriptWaiting():
+			return
+		try:
+			if (
+				not text
+				or len(text) > MAX_DELETED_SELECTION_SPOKEN
+				or (any(ch in textLogic.LINE_BREAK_CHARS for ch in text) and not textLogic.isLineBreakOnly(text))
+			):
+				# Translators: Reported when a long or multi-line selection is deleted.
+				speech.speakMessage(_("text deleted"))
+				return
+			if textLogic.isLineBreakOnly(text):
+				speech.speakMessage(_("line break"))
+			elif len(text) == 1:
+				speech.speakSpelling(text)
+			else:
+				speech.speakMessage(text)
+			# Translators: Spoken after the deleted text, as in "Bruno deleted".
+			speech.speakMessage(_("deleted"))
+		except Exception:
+			log.debug("caretPassedText: falha ao falar a seleção apagada", exc_info=True)
+
 	# --- Modo de palavras parecido com o TalkBack (padrão) ----------------------
 
 	def _caretPassedText_talkBackWordMove(self, gesture, direction):
@@ -477,6 +576,12 @@ class CaretPassedTextSettingsPanel(SettingsPanel):
 		)
 		self.terminalsCheckBox.SetValue(conf["terminals"])
 
+		self.announceDeletedCheckBox = helper.addItem(
+			# Translators: Checkbox in the add-on settings panel.
+			wx.CheckBox(self, label=_("Announce &deleted text (backspace and delete)")),
+		)
+		self.announceDeletedCheckBox.SetValue(conf["announceDeleted"])
+
 	def onSave(self):
 		conf = config.conf[CONFIG_SECTION]
 		conf["enabled"] = self.enabledCheckBox.GetValue()
@@ -486,6 +591,7 @@ class CaretPassedTextSettingsPanel(SettingsPanel):
 		conf["wordMode"] = WORD_MODES[index] if 0 <= index < len(WORD_MODES) else WORD_MODE_MOVE
 		conf["reportBoundaries"] = self.boundariesCheckBox.GetValue()
 		conf["terminals"] = self.terminalsCheckBox.GetValue()
+		conf["announceDeleted"] = self.announceDeletedCheckBox.GetValue()
 
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):

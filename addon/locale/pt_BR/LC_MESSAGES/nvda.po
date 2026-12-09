@@ -72,3 +72,12 @@ msgstr "início"
 
 msgid "Apply in &terminals (Command Prompt, PowerShell, Windows Terminal)"
 msgstr "Aplicar em &terminais (Prompt de Comando, PowerShell, Windows Terminal)"
+
+msgid "Announce &deleted text (backspace and delete)"
+msgstr "Anunciar o texto apa&gado (Backspace e Delete)"
+
+msgid "text deleted"
+msgstr "trecho apagado"
+
+msgid "deleted"
+msgstr "apagado"
