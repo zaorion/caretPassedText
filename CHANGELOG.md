@@ -14,7 +14,7 @@ No terminal, Ctrl+setas usam sempre o modo "só anunciar": o NVDA não consegue 
 
 **Delete agora fala o que foi apagado, como o Backspace.** Antes, o Backspace falava a letra apagada, mas o Delete falava a letra que vinha para o lugar dela. Exemplo com "Bruno" e o cursor entre o R e o U: o Delete apagava o U, mas o NVDA falava "n", o que fazia parecer que a letra errada tinha sido apagada. Agora o NVDA fala "u". O mesmo vale para Ctrl+Delete, que fala a palavra apagada.
 
-**Texto selecionado apagado também é anunciado.** Ao apagar uma seleção com Backspace ou Delete, o NVDA fala o texto e depois "apagado", por exemplo "Bruno apagado". Se a seleção tiver mais de 100 caracteres ou mais de uma linha, fala só "trecho apagado".
+**Texto selecionado apagado também é anunciado.** Ao apagar uma seleção com Backspace ou Delete, o NVDA fala o texto e depois "apagado", por exemplo "Bruno apagado". Se a seleção tiver mais de 50 caracteres ou mais de uma linha, fala só "trecho apagado".
 
 **Nova opção:** "Anunciar o texto apagado (Backspace e Delete)", ligada por padrão.
 
@@ -28,7 +28,7 @@ In terminals, control+arrows always use "announce only": NVDA cannot place the c
 
 **Delete now speaks the deleted text, like backspace.** Backspace already spoke the deleted letter, but delete spoke the letter that moved into its place. With "Bruno" and the caret between R and U, delete removed the U but NVDA said "n", as if the wrong letter had been deleted. Now NVDA says "u". Control+delete speaks the deleted word.
 
-**Deleted selections are announced too.** Deleting a selection with backspace or delete speaks the text followed by "deleted", for example "Bruno deleted". Selections longer than 100 characters or spanning lines just say "text deleted".
+**Deleted selections are announced too.** Deleting a selection with backspace or delete speaks the text followed by "deleted", for example "Bruno deleted". Selections longer than 50 characters or spanning lines just say "text deleted".
 
 **New setting:** "Announce deleted text (backspace and delete)", on by default.
 

@@ -73,7 +73,7 @@ MAX_PASSED_TEXT_LENGTH = 500
 
 #: Seleções apagadas com até este tamanho, numa linha só, são faladas por inteiro;
 #: acima disso fala-se apenas "trecho apagado".
-MAX_DELETED_SELECTION_SPOKEN = 100
+MAX_DELETED_SELECTION_SPOKEN = 50
 
 #: Categoria dos comandos na caixa de diálogo "Definir comandos" do NVDA.
 # Translators: Category of the add-on commands in the Input gestures dialog.
