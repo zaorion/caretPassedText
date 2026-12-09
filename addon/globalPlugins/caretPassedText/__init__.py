@@ -18,8 +18,10 @@ Funcionamento resumido:
 * Em modo de navegação de páginas, quem trata as setas é o "tree interceptor"
   do NVDA, que tem prioridade sobre o objeto; por isso o complemento só atua
   no modo de foco e em campos de edição comuns.
-* Campos de senha (protegidos), terminais, seleção existente e qualquer erro
-  fazem o complemento devolver o controle ao comportamento padrão do NVDA.
+* Campos de senha (protegidos), seleção existente e qualquer erro fazem o
+  complemento devolver o controle ao comportamento padrão do NVDA.
+* Em terminais (console), o NVDA não consegue posicionar o cursor; por isso
+  Ctrl+setas sempre usam o modo "só anúncio" ali.
 * Nenhum texto é gravado no log, transmitido ou armazenado.
 """
 
@@ -57,6 +59,7 @@ confspec = {
 	"words": "boolean(default=True)",
 	"wordMode": f"option({', '.join(repr(m) for m in WORD_MODES)}, default={WORD_MODE_MOVE!r})",
 	"reportBoundaries": "boolean(default=True)",
+	"terminals": "boolean(default=True)",
 }
 
 #: Acima deste tamanho o trecho atravessado não é falado; usa-se o anúncio padrão.
@@ -102,9 +105,14 @@ class CaretPassedTextEditable(editableText.EditableText):
 
 	# --- Verificações de contexto -------------------------------------------------
 
+	def _caretPassedText_isTerminal(self) -> bool:
+		return isinstance(self, Terminal)
+
 	def _caretPassedText_isUsable(self) -> bool:
 		"""Retorna False quando o complemento não deve atuar neste objeto agora."""
 		if not getConf("enabled"):
+			return False
+		if self._caretPassedText_isTerminal() and not getConf("terminals"):
 			return False
 		try:
 			if self.isProtected:
@@ -120,7 +128,8 @@ class CaretPassedTextEditable(editableText.EditableText):
 			sel = self.makeTextInfo(textInfos.POSITION_SELECTION)
 			return not sel.isCollapsed
 		except Exception:
-			return True
+			# Consoles podem não informar seleção; ali as setas não editam seleção.
+			return not self._caretPassedText_isTerminal()
 
 	@staticmethod
 	def _caretPassedText_direction(gesture, wantControl: bool) -> int:
@@ -143,7 +152,8 @@ class CaretPassedTextEditable(editableText.EditableText):
 		direction = self._caretPassedText_direction(gesture, wantControl=True)
 		if not direction or not getConf("words") or not self._caretPassedText_isUsable():
 			return super().script_caret_moveByWord(gesture)
-		if getConf("wordMode") == WORD_MODE_MOVE:
+		# Num console o cursor não pode ser posicionado pelo NVDA: só anúncio.
+		if getConf("wordMode") == WORD_MODE_MOVE and not self._caretPassedText_isTerminal():
 			self._caretPassedText_talkBackWordMove(gesture, direction)
 		else:
 			self._caretPassedText_nativeMove(gesture, textInfos.UNIT_WORD, direction)
@@ -383,6 +393,12 @@ class CaretPassedTextSettingsPanel(SettingsPanel):
 		)
 		self.boundariesCheckBox.SetValue(conf["reportBoundaries"])
 
+		self.terminalsCheckBox = helper.addItem(
+			# Translators: Checkbox in the add-on settings panel.
+			wx.CheckBox(self, label=_("Apply in &terminals (Command Prompt, PowerShell, Windows Terminal)")),
+		)
+		self.terminalsCheckBox.SetValue(conf["terminals"])
+
 	def onSave(self):
 		conf = config.conf[CONFIG_SECTION]
 		conf["enabled"] = self.enabledCheckBox.GetValue()
@@ -391,6 +407,7 @@ class CaretPassedTextSettingsPanel(SettingsPanel):
 		index = self.wordModeChoice.GetSelection()
 		conf["wordMode"] = WORD_MODES[index] if 0 <= index < len(WORD_MODES) else WORD_MODE_MOVE
 		conf["reportBoundaries"] = self.boundariesCheckBox.GetValue()
+		conf["terminals"] = self.terminalsCheckBox.GetValue()
 
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
@@ -415,9 +432,6 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		# Só objetos que já são texto editável para o NVDA.
 		if not any(issubclass(cls, editableText.EditableText) for cls in clsList):
-			return
-		# Terminais têm regras próprias de leitura; ficam com o comportamento padrão.
-		if any(issubclass(cls, Terminal) for cls in clsList):
 			return
 		if CaretPassedTextEditable in clsList:
 			return

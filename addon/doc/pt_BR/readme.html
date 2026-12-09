@@ -6,7 +6,7 @@
 </head>
 <body>
 <h1 id="texto-atravessado-pelo-cursor">Caret Passed Text (aka Careta)</h1>
-<p>Versão 0.1.3.</p>
+<p>Versão 0.1.4.</p>
 <h2 id="o-que-o-complemento-faz">O que o complemento faz</h2>
 <p>Por padrão, quando você move o cursor do sistema (o cursor de edição) com as setas, o NVDA fala o que está <strong>na posição de chegada</strong>, à direita do cursor. Este complemento muda isso em campos de edição: o NVDA passa a falar <strong>o texto que o cursor atravessou</strong>, como faz o TalkBack.</p>
 <p>Exemplo com a palavra "casa" e o cursor antes do C:</p>
@@ -20,13 +20,13 @@
 <li>Setas esquerda e direita, sem outras teclas: caracteres.</li>
 <li>Ctrl+seta esquerda e Ctrl+seta direita: palavras.</li>
 <li>Só em campos que o NVDA trata como texto editável, por exemplo o Bloco de Notas, campos de formulário e o modo de foco dos navegadores.</li>
+<li>Terminais, como o Prompt de Comando, o PowerShell, o Windows Terminal e programas de linha de comando que rodam neles. No terminal, Ctrl+setas sempre usam o modo "só anunciar": o NVDA não consegue posicionar o cursor dentro de um console, então a tecla vai para o terminal e o NVDA fala o trecho atravessado. Isso pode ser desligado nas configurações.</li>
 </ul>
 <p>Ele <strong>não</strong> atua em:</p>
 <ul>
 <li>Shift+setas (seleção), Home, End, setas para cima e para baixo, Backspace e Delete. Esses comandos seguem o padrão do NVDA.</li>
 <li>Páginas em modo de navegação. Nesse modo, as setas são tratadas pelo NVDA, não pelo campo.</li>
 <li>Campos de senha. Nesses campos o NVDA continua com o comportamento padrão e o complemento não lê nada.</li>
-<li>Terminais, como o Prompt de Comando e o PowerShell.</li>
 <li>Situações em que já existe texto selecionado. A seta só desfaz a seleção, e o NVDA fala como de costume.</li>
 </ul>
 <h2 id="anuncios-especiais">Anúncios especiais</h2>
@@ -59,6 +59,7 @@
 <li>Aplicar a palavras.</li>
 <li>Modo de palavras, uma caixa de combinação com os dois modos descritos acima.</li>
 <li>Anunciar início e fim quando o cursor não puder se mover.</li>
+<li>Aplicar em terminais (Prompt de Comando, PowerShell, Windows Terminal).</li>
 </ul>
 <p>As opções respeitam os perfis de configuração do NVDA.</p>
 <h2 id="comandos">Comandos</h2>

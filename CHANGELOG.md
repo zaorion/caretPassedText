@@ -1,5 +1,23 @@
 # Histórico de versões / Changelog
 
+## 0.1.4
+
+### Português
+
+**Agora funciona nos terminais.** Antes, o complemento ignorava de propósito o Prompt de Comando, o PowerShell e o Windows Terminal, e por isso parecia não existir em programas de linha de comando, como o Claude Code. Agora as setas esquerda e direita falam o caractere atravessado também no terminal.
+
+No terminal, Ctrl+setas usam sempre o modo "só anunciar": o NVDA não consegue posicionar o cursor dentro de um console, então a tecla vai para o terminal (que decide onde o cursor para) e o NVDA fala o trecho atravessado.
+
+**Nova opção:** "Aplicar em terminais", ligada por padrão, para quem preferir o comportamento padrão do NVDA no terminal.
+
+### English
+
+**Now works in terminals.** Earlier versions skipped Command Prompt, PowerShell and Windows Terminal on purpose, so the add-on seemed missing in command line programs such as Claude Code. Left and right arrows now speak the passed character in terminals too.
+
+In terminals, control+arrows always use "announce only": NVDA cannot place the caret in a console, so the key goes to the terminal (which decides where the caret lands) and NVDA speaks the passed text.
+
+**New setting:** "Apply in terminals", on by default.
+
 ## 0.1.3
 
 ### Português
