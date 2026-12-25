@@ -6,7 +6,7 @@
 </head>
 <body>
 <h1 id="texto-atravessado-pelo-cursor">Caret Passed Text (aka Careta)</h1>
-<p>Versão 1.0.0.</p>
+<p>Versão 1.1.0.</p>
 <h2 id="o-que-o-complemento-faz">O que o complemento faz</h2>
 <p>Por padrão, quando você move o cursor do sistema (o cursor de edição) com as setas, o NVDA fala o que está <strong>na posição de chegada</strong>, à direita do cursor. Este complemento muda isso em campos de edição: o NVDA passa a falar <strong>o texto que o cursor atravessou</strong>, como faz o TalkBack.</p>
 <p>Exemplo com a palavra "casa" e o cursor antes do C:</p>
@@ -29,6 +29,22 @@
 <li>Campos de senha. Nesses campos o NVDA continua com o comportamento padrão e o complemento não lê nada.</li>
 <li>Situações em que já existe texto selecionado. A seta só desfaz a seleção, e o NVDA fala como de costume.</li>
 </ul>
+<h2 id="revisao-de-texto">Revisão de texto com o teclado numérico</h2>
+<p>O cursor de revisão também fala o texto atravessado. Ele funciona em qualquer texto que o NVDA consiga revisar, inclusive nos terminais:</p>
+<ul>
+<li>7 e 9: volta ou avança por linha. No meio de uma linha, 7 vai ao início dela e 9 vai ao fim dela.</li>
+<li>4 e 6: volta ou avança por palavra.</li>
+<li>1 e 3: volta ou avança por caractere, dentro da linha.</li>
+<li>Shift+3 e Shift+9: fim da linha e fim do texto. O cursor fica depois do último caractere.</li>
+</ul>
+<p>Os atalhos equivalentes do layout de laptop também funcionam. As teclas 8, 5 e 2, que leem a linha, a palavra e o caractere atuais, não mudam.</p>
+<p>Para copiar um trecho:</p>
+<ol>
+<li>Leve o cursor de revisão até o início do trecho e pressione NVDA+F9.</li>
+<li>Avance ou volte com o teclado numérico. O que o NVDA falar é o que será copiado.</li>
+<li>Pressione NVDA+F10 duas vezes, rapidamente.</li>
+</ol>
+<p>Por padrão, o NVDA inclui na cópia o caractere que está na posição do cursor. Com esta função ligada, ele não entra, porque ainda não foi atravessado. Se o cursor não saiu do lugar, o caractere atual é copiado.</p>
 <h2 id="anuncios-especiais">Anúncios especiais</h2>
 <ul>
 <li>Ao atravessar uma quebra de linha, o NVDA fala "quebra de linha".</li>
@@ -63,6 +79,7 @@
 <li>Anunciar início e fim quando o cursor não puder se mover.</li>
 <li>Aplicar em terminais (Prompt de Comando, PowerShell, Windows Terminal).</li>
 <li>Anunciar o texto apagado (Backspace e Delete).</li>
+<li>Aplicar à revisão de texto (cursor de revisão, teclado numérico).</li>
 </ul>
 <p>As opções respeitam os perfis de configuração do NVDA.</p>
 <h2 id="comandos">Comandos</h2>

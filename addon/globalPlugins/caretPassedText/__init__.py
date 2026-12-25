@@ -22,6 +22,7 @@ Funcionamento resumido:
   complemento devolver o controle ao comportamento padrão do NVDA.
 * Em terminais (console), o NVDA não consegue posicionar o cursor; por isso
   Ctrl+setas sempre usam o modo "só anúncio" ali.
+* O cursor de revisão (teclado numérico) é tratado em ``reviewCursor.py``.
 * Nenhum texto é gravado no log, transmitido ou armazenado.
 """
 
@@ -33,7 +34,6 @@ import braille
 import config
 import controlTypes
 import editableText
-import globalPluginHandler
 import globalVars
 import gui
 import speech
@@ -48,6 +48,7 @@ from NVDAObjects.behaviors import Terminal
 from scriptHandler import isScriptWaiting, script, willSayAllResume
 
 from . import textLogic
+from .reviewCursor import ReviewPassedTextPlugin
 
 addonHandler.initTranslation()
 
@@ -65,6 +66,7 @@ confspec = {
 	"reportBoundaries": "boolean(default=True)",
 	"terminals": "boolean(default=True)",
 	"announceDeleted": "boolean(default=True)",
+	"reviewCursor": "boolean(default=True)",
 }
 
 #: Acima deste tamanho o trecho atravessado não é falado; usa-se o anúncio padrão.
@@ -582,6 +584,12 @@ class CaretPassedTextSettingsPanel(SettingsPanel):
 		)
 		self.announceDeletedCheckBox.SetValue(conf["announceDeleted"])
 
+		self.reviewCursorCheckBox = helper.addItem(
+			# Translators: Checkbox in the add-on settings panel.
+			wx.CheckBox(self, label=_("Apply to te&xt review (review cursor, numeric keypad)")),
+		)
+		self.reviewCursorCheckBox.SetValue(conf["reviewCursor"])
+
 	def onSave(self):
 		conf = config.conf[CONFIG_SECTION]
 		conf["enabled"] = self.enabledCheckBox.GetValue()
@@ -592,9 +600,10 @@ class CaretPassedTextSettingsPanel(SettingsPanel):
 		conf["reportBoundaries"] = self.boundariesCheckBox.GetValue()
 		conf["terminals"] = self.terminalsCheckBox.GetValue()
 		conf["announceDeleted"] = self.announceDeletedCheckBox.GetValue()
+		conf["reviewCursor"] = self.reviewCursorCheckBox.GetValue()
 
 
-class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+class GlobalPlugin(ReviewPassedTextPlugin):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		config.conf.spec[CONFIG_SECTION] = confspec
@@ -604,6 +613,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return
 		NVDASettingsDialog.categoryClasses.append(CaretPassedTextSettingsPanel)
 		self._panelAdded = True
+
+	def _isReviewEnabled(self) -> bool:
+		return bool(getConf("enabled") and getConf("reviewCursor"))
 
 	def terminate(self):
 		if self._panelAdded:

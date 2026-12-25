@@ -1,5 +1,27 @@
 # Histórico de versões / Changelog
 
+## 1.1.0
+
+### Português
+
+**O complemento agora também funciona na revisão de texto (cursor de revisão, teclado numérico).** As teclas 7 e 9 (linha), 4 e 6 (palavra) e 1 e 3 (caractere) falam o texto atravessado. Ao avançar, o cursor de revisão fica depois do que foi falado; ao voltar, fica antes. No meio de uma linha, 7 volta ao início dela e 9 vai até o fim dela. Os atalhos equivalentes do layout de laptop também funcionam.
+
+**Copiar pega exatamente o que foi ouvido.** Marque o início com NVDA+F9, avance ou volte e pressione NVDA+F10 duas vezes. Por padrão, o NVDA inclui também o caractere na posição do cursor; com esta função ligada, ele não entra. Sem mover o cursor, continua sendo copiado o caractere atual.
+
+**Shift+3 e Shift+9** (fim da linha e fim do texto) deixam o cursor depois do último caractere, para que ele entre na cópia.
+
+**Nova opção:** "Aplicar à revisão de texto (cursor de revisão, teclado numérico)", ligada por padrão.
+
+### English
+
+**The add-on now also works in text review (review cursor, numeric keypad).** Keys 7 and 9 (line), 4 and 6 (word) and 1 and 3 (character) speak the passed text. Moving forward leaves the review cursor after the spoken text; moving back leaves it before. In the middle of a line, 7 goes back to its start and 9 goes to its end. The equivalent laptop layout gestures work too.
+
+**Copying takes exactly what you heard.** Mark the start with NVDA+F9, move, and press NVDA+F10 twice. By default NVDA also includes the character at the cursor position; with this feature on, it is left out. If the cursor has not moved, the current character is still copied.
+
+**Shift+3 and shift+9** (end of line and end of text) leave the cursor after the last character, so that it is included in the copy.
+
+**New setting:** "Apply to text review (review cursor, numeric keypad)", on by default.
+
 ## 1.0.0
 
 Primeira versão estável. / First stable version.
