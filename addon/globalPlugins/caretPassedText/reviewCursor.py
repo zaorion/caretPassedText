@@ -36,7 +36,7 @@ from . import reviewLogic, textLogic
 addonHandler.initTranslation()
 
 # Translators: Category of the add-on commands in the Input gestures dialog.
-SCRIPT_CATEGORY = _("Caret Passed Text (aka Careta)")
+SCRIPT_CATEGORY = _("Mercúrio")
 
 
 def _nvdaMessage(text):
@@ -59,7 +59,7 @@ class ReviewPassedTextPlugin(globalPluginHandler.GlobalPlugin):
 	"""Comandos de revisão. A classe ``GlobalPlugin`` do complemento herda desta."""
 
 	def _isReviewEnabled(self) -> bool:
-		"""Definido pelo complemento conforme as configurações."""
+		"""Definido pelo complemento: ligado ou desligado por NVDA+Shift+F12."""
 		raise NotImplementedError
 
 	def _isReviewUsable(self) -> bool:

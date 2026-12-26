@@ -27,11 +27,11 @@ body:
     id: versions
     attributes:
       label: Versões / Versions
-      description: "Versão do complemento, do NVDA e do Windows. Exemplo: 1.0.0, NVDA 2026.3, Windows 11. / Add-on, NVDA and Windows versions."
+      description: "Versão do complemento, do NVDA e do Windows. Exemplo: 1.2.0, NVDA 2026.3, Windows 11. / Add-on, NVDA and Windows versions."
     validations:
       required: true
   - type: textarea
     id: more
     attributes:
       label: Mais informações / Additional information
-      description: Configurações do complemento que você mudou, outros complementos instalados etc. / Add-on settings you changed, other add-ons installed, etc.
+      description: Outros complementos instalados, layout do teclado etc. / Other add-ons installed, keyboard layout, etc.

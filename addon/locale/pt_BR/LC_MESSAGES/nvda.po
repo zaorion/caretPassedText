@@ -2,22 +2,10 @@
 # Distribuída sob a mesma licença do complemento (GPL versão 2 ou posterior).
 
 msgid ""
-msgstr "Project-Id-Version: caretPassedText 1.1.0\nLanguage: pt_BR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+msgstr "Project-Id-Version: caretPassedText 1.2.0\nLanguage: pt_BR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "&Enable announcement of text passed by the caret"
-msgstr "&Ativar o anúncio do texto atravessado pelo cursor"
-
-msgid "Announce passed text only (application moves the caret)"
-msgstr "Só anunciar o texto atravessado (o aplicativo move o cursor)"
-
-msgid "Apply to &characters (left and right arrows)"
-msgstr "Aplicar a &caracteres (setas esquerda e direita)"
-
-msgid "Apply to &words (control+left and right arrows)"
-msgstr "Aplicar a &palavras (Ctrl+setas esquerda e direita)"
-
-msgid "Caret Passed Text (aka Careta)"
-msgstr "Caret Passed Text (aka Careta)"
+msgid "Mercúrio"
+msgstr "Mercúrio"
 
 msgid "Caret passed text off"
 msgstr "Texto atravessado desativado"
@@ -25,41 +13,8 @@ msgstr "Texto atravessado desativado"
 msgid "Caret passed text on"
 msgstr "Texto atravessado ativado"
 
-msgid "Move to word start or end, like TalkBack"
-msgstr "Ir ao início ou fim da palavra, como no TalkBack"
-
-msgid "Opens the settings of the caret passed text add-on"
-msgstr "Abre as configurações do complemento Caret Passed Text (aka Careta)"
-
-msgid "Passed characters off"
-msgstr "Caracteres atravessados desativados"
-
-msgid "Passed characters on"
-msgstr "Caracteres atravessados ativados"
-
-msgid "Passed words off"
-msgstr "Palavras atravessadas desativadas"
-
-msgid "Passed words on"
-msgstr "Palavras atravessadas ativadas"
-
-msgid "Report &start and end when the caret cannot move"
-msgstr "Anunciar &início e fim quando o cursor não puder se mover"
-
-msgid "Switches the word mode between announce only and TalkBack-like movement"
-msgstr "Alterna o modo de palavras entre só anunciar e mover como no TalkBack"
-
 msgid "Turns announcement of text passed by the caret on or off"
 msgstr "Ativa ou desativa o anúncio do texto atravessado pelo cursor"
-
-msgid "Turns passed text for characters on or off"
-msgstr "Ativa ou desativa o texto atravessado para caracteres"
-
-msgid "Turns passed text for words on or off"
-msgstr "Ativa ou desativa o texto atravessado para palavras"
-
-msgid "Word &mode:"
-msgstr "&Modo de palavras:"
 
 msgid "end"
 msgstr "fim"
@@ -70,17 +25,8 @@ msgstr "quebra de linha"
 msgid "start"
 msgstr "início"
 
-msgid "Apply in &terminals (Command Prompt, PowerShell, Windows Terminal)"
-msgstr "Aplicar em &terminais (Prompt de Comando, PowerShell, Windows Terminal)"
-
-msgid "Announce &deleted text (backspace and delete)"
-msgstr "Anunciar o texto apa&gado (Backspace e Delete)"
-
 msgid "text deleted"
 msgstr "trecho apagado"
 
 msgid "deleted"
 msgstr "apagado"
-
-msgid "Apply to te&xt review (review cursor, numeric keypad)"
-msgstr "Aplicar à &revisão de texto (cursor de revisão, teclado numérico)"

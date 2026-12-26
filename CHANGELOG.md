@@ -1,5 +1,27 @@
 # Histórico de versões / Changelog
 
+## 1.2.0
+
+### Português
+
+**Novo nome: Mercúrio.** Antes, o complemento se chamava Caret Passed Text (aka Careta). O nome interno continua `caretPassedText`, então a versão nova substitui a anterior sem precisar desinstalar nada.
+
+**Mais simples, sem painel de configurações.** A proposta é uma só: funcionar no computador como o TalkBack funciona no celular. Tudo fica ligado: caracteres, palavras, terminais, texto apagado, revisão de texto e os avisos de "início" e "fim".
+
+**Um único comando:** NVDA+Shift+F12, que ativa (bipe agudo) e desativa (bipe grave). Os outros comandos, que não tinham tecla definida, saíram de "Definir comandos".
+
+**Se você tinha mudado alguma opção,** ela volta ao padrão. Se alguma fizer falta, conte em [Discussions](https://github.com/zaorion/caretPassedText/discussions).
+
+### English
+
+**New name: Mercúrio** (Portuguese for Mercury). The add-on was formerly called Caret Passed Text (aka Careta). The internal name is still `caretPassedText`, so the new version replaces the previous one without uninstalling.
+
+**Simpler, with no settings panel.** The add-on has one goal: to work on the computer as TalkBack works on the phone. Everything is on: characters, words, terminals, deleted text, text review, and the "start" and "end" reports.
+
+**A single command:** NVDA+Shift+F12, which turns the add-on on (high beep) and off (low beep). The other commands, which had no default gesture, were removed from Input gestures.
+
+**If you had changed a setting,** it goes back to the default. If you miss one, tell us in [Discussions](https://github.com/zaorion/caretPassedText/discussions).
+
 ## 1.1.0
 
 ### Português

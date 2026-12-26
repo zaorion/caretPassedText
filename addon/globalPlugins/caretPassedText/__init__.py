@@ -21,7 +21,7 @@ Funcionamento resumido:
 * Campos de senha (protegidos), seleção existente e qualquer erro fazem o
   complemento devolver o controle ao comportamento padrão do NVDA.
 * Em terminais (console), o NVDA não consegue posicionar o cursor; por isso
-  Ctrl+setas sempre usam o modo "só anúncio" ali.
+  ali Ctrl+setas vão para o terminal e o trecho atravessado é anunciado.
 * O cursor de revisão (teclado numérico) é tratado em ``reviewCursor.py``.
 * Nenhum texto é gravado no log, transmitido ou armazenado.
 """
@@ -34,15 +34,10 @@ import braille
 import config
 import controlTypes
 import editableText
-import globalVars
-import gui
 import speech
 import textInfos
 import tones
 import ui
-import wx
-from gui import guiHelper
-from gui.settingsDialogs import NVDASettingsDialog, SettingsPanel
 from logHandler import log
 from NVDAObjects.behaviors import Terminal
 from scriptHandler import isScriptWaiting, script, willSayAllResume
@@ -54,19 +49,8 @@ addonHandler.initTranslation()
 
 CONFIG_SECTION = "caretPassedText"
 
-WORD_MODE_ANNOUNCE = "announce"
-WORD_MODE_MOVE = "move"
-WORD_MODES = (WORD_MODE_MOVE, WORD_MODE_ANNOUNCE)
-
 confspec = {
 	"enabled": "boolean(default=True)",
-	"characters": "boolean(default=True)",
-	"words": "boolean(default=True)",
-	"wordMode": f"option({', '.join(repr(m) for m in WORD_MODES)}, default={WORD_MODE_MOVE!r})",
-	"reportBoundaries": "boolean(default=True)",
-	"terminals": "boolean(default=True)",
-	"announceDeleted": "boolean(default=True)",
-	"reviewCursor": "boolean(default=True)",
 }
 
 #: Acima deste tamanho o trecho atravessado não é falado; usa-se o anúncio padrão.
@@ -79,7 +63,7 @@ MAX_DELETED_SELECTION_SPOKEN = 50
 
 #: Categoria dos comandos na caixa de diálogo "Definir comandos" do NVDA.
 # Translators: Category of the add-on commands in the Input gestures dialog.
-SCRIPT_CATEGORY = _("Caret Passed Text (aka Careta)")
+SCRIPT_CATEGORY = _("Mercúrio")
 
 
 def playToggleSound(enabled: bool):
@@ -95,15 +79,6 @@ def getConf(key):
 		return config.conf[CONFIG_SECTION][key]
 	except KeyError:
 		return None
-
-
-def _wordModeLabels():
-	return {
-		# Translators: Word mode in which NVDA only changes what is announced.
-		WORD_MODE_ANNOUNCE: _("Announce passed text only (application moves the caret)"),
-		# Translators: Word mode in which the add-on moves the caret like TalkBack.
-		WORD_MODE_MOVE: _("Move to word start or end, like TalkBack"),
-	}
 
 
 class CaretPassedTextEditable(editableText.EditableText):
@@ -122,8 +97,6 @@ class CaretPassedTextEditable(editableText.EditableText):
 	def _caretPassedText_isUsable(self) -> bool:
 		"""Retorna False quando o complemento não deve atuar neste objeto agora."""
 		if not getConf("enabled"):
-			return False
-		if self._caretPassedText_isTerminal() and not getConf("terminals"):
 			return False
 		try:
 			if self.isProtected:
@@ -155,22 +128,19 @@ class CaretPassedTextEditable(editableText.EditableText):
 	def script_caret_moveByCharacter(self, gesture):
 		# Este script também é ligado a Home e End pelo NVDA; esses seguem o padrão.
 		direction = self._caretPassedText_direction(gesture, wantControl=False)
-		if not direction or not getConf("characters") or not self._caretPassedText_isUsable():
+		if not direction or not self._caretPassedText_isUsable():
 			return super().script_caret_moveByCharacter(gesture)
 		self._caretPassedText_nativeMove(gesture, textInfos.UNIT_CHARACTER, direction)
 
 	def script_caret_moveByWord(self, gesture):
 		direction = self._caretPassedText_direction(gesture, wantControl=True)
-		if not direction or not getConf("words") or not self._caretPassedText_isUsable():
+		if not direction or not self._caretPassedText_isUsable():
 			return super().script_caret_moveByWord(gesture)
 		# Num console o cursor não pode ser posicionado pelo NVDA: só anúncio.
-		if getConf("wordMode") == WORD_MODE_MOVE and not self._caretPassedText_isTerminal():
+		if not self._caretPassedText_isTerminal():
 			self._caretPassedText_talkBackWordMove(gesture, direction)
 		else:
 			self._caretPassedText_nativeMove(gesture, textInfos.UNIT_WORD, direction)
-
-	def _caretPassedText_canAnnounceDeleted(self) -> bool:
-		return bool(getConf("announceDeleted")) and self._caretPassedText_isUsable()
 
 	def _caretPassedText_selection(self):
 		"""Seleção atual não vazia, ou None (sem seleção ou impossível verificar)."""
@@ -181,20 +151,20 @@ class CaretPassedTextEditable(editableText.EditableText):
 			return None
 
 	def script_caret_backspaceCharacter(self, gesture):
-		sel = self._caretPassedText_selection() if self._caretPassedText_canAnnounceDeleted() else None
+		sel = self._caretPassedText_selection() if self._caretPassedText_isUsable() else None
 		if sel is None:
 			# Sem seleção, o NVDA já fala o caractere apagado.
 			return super().script_caret_backspaceCharacter(gesture)
 		self._caretPassedText_deleteSelection(gesture, sel)
 
 	def script_caret_backspaceWord(self, gesture):
-		sel = self._caretPassedText_selection() if self._caretPassedText_canAnnounceDeleted() else None
+		sel = self._caretPassedText_selection() if self._caretPassedText_isUsable() else None
 		if sel is None:
 			return super().script_caret_backspaceWord(gesture)
 		self._caretPassedText_deleteSelection(gesture, sel)
 
 	def script_caret_deleteCharacter(self, gesture):
-		if getattr(gesture, "modifierNames", None) or not self._caretPassedText_canAnnounceDeleted():
+		if getattr(gesture, "modifierNames", None) or not self._caretPassedText_isUsable():
 			return super().script_caret_deleteCharacter(gesture)
 		sel = self._caretPassedText_selection()
 		if sel is not None:
@@ -203,7 +173,7 @@ class CaretPassedTextEditable(editableText.EditableText):
 			self._caretPassedText_delete(gesture, textInfos.UNIT_CHARACTER)
 
 	def script_caret_deleteWord(self, gesture):
-		if not self._caretPassedText_canAnnounceDeleted():
+		if not self._caretPassedText_isUsable():
 			return super().script_caret_deleteWord(gesture)
 		sel = self._caretPassedText_selection()
 		if sel is not None:
@@ -219,7 +189,7 @@ class CaretPassedTextEditable(editableText.EditableText):
 		editableText.EditableText.script_caret_moveByWord, "resumeSayAllMode", None,
 	)
 
-	# --- Movimento nativo (setas e modo de palavras "só anúncio") ----------------
+	# --- Movimento nativo (setas; palavras em terminais ou quando o campo não aceita ser posicionado) ----------------
 
 	def _caretPassedText_nativeMove(self, gesture, unit, direction):
 		"""Envia a tecla ao aplicativo e anuncia o trecho que o cursor atravessou.
@@ -284,7 +254,7 @@ class CaretPassedTextEditable(editableText.EditableText):
 			return
 		# Atualiza revisão e braille sem falar o caractere à frente.
 		self._caretScriptPostMovedHelper(None, gesture, info)
-		if not getConf("reportBoundaries") or isScriptWaiting() or willSayAllResume(gesture):
+		if isScriptWaiting() or willSayAllResume(gesture):
 			return
 		if direction > 0:
 			# Translators: Reported when the caret cannot move forward (end of the text).
@@ -454,14 +424,14 @@ class CaretPassedTextEditable(editableText.EditableText):
 		except Exception:
 			log.debug("caretPassedText: falha ao falar a seleção apagada", exc_info=True)
 
-	# --- Modo de palavras parecido com o TalkBack (padrão) ----------------------
+	# --- Palavras como no TalkBack ----------------------
 
 	def _caretPassedText_talkBackWordMove(self, gesture, direction):
 		"""Posiciona o cursor no fim (avançando) ou início (voltando) da palavra.
 
 		A tecla Ctrl+seta NÃO é enviada ao aplicativo: o NVDA calcula o destino e
 		pede ao controle para posicionar o cursor (``updateCaret``). Se o controle
-		não aceitar, a tecla é enviada e vale o modo "só anúncio".
+		não aceitar, a tecla é enviada e o trecho atravessado é anunciado.
 		"""
 		try:
 			if self._caretPassedText_hasSelection():
@@ -528,102 +498,13 @@ class _Fallback(Exception):
 	"""Sinal interno: usar o comportamento padrão do NVDA."""
 
 
-class CaretPassedTextSettingsPanel(SettingsPanel):
-	# Translators: Title of the add-on settings panel.
-	title = _("Caret Passed Text (aka Careta)")
-
-	def makeSettings(self, settingsSizer):
-		helper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
-		conf = config.conf[CONFIG_SECTION]
-
-		self.enabledCheckBox = helper.addItem(
-			# Translators: Checkbox in the add-on settings panel.
-			wx.CheckBox(self, label=_("&Enable announcement of text passed by the caret")),
-		)
-		self.enabledCheckBox.SetValue(conf["enabled"])
-
-		self.charactersCheckBox = helper.addItem(
-			# Translators: Checkbox in the add-on settings panel.
-			wx.CheckBox(self, label=_("Apply to &characters (left and right arrows)")),
-		)
-		self.charactersCheckBox.SetValue(conf["characters"])
-
-		self.wordsCheckBox = helper.addItem(
-			# Translators: Checkbox in the add-on settings panel.
-			wx.CheckBox(self, label=_("Apply to &words (control+left and right arrows)")),
-		)
-		self.wordsCheckBox.SetValue(conf["words"])
-
-		labels = _wordModeLabels()
-		self.wordModeChoice = helper.addLabeledControl(
-			# Translators: Label of the word mode combo box in the add-on settings panel.
-			_("Word &mode:"),
-			wx.Choice,
-			choices=[labels[m] for m in WORD_MODES],
-		)
-		try:
-			self.wordModeChoice.SetSelection(WORD_MODES.index(conf["wordMode"]))
-		except ValueError:
-			self.wordModeChoice.SetSelection(0)
-
-		self.boundariesCheckBox = helper.addItem(
-			# Translators: Checkbox in the add-on settings panel.
-			wx.CheckBox(self, label=_("Report &start and end when the caret cannot move")),
-		)
-		self.boundariesCheckBox.SetValue(conf["reportBoundaries"])
-
-		self.terminalsCheckBox = helper.addItem(
-			# Translators: Checkbox in the add-on settings panel.
-			wx.CheckBox(self, label=_("Apply in &terminals (Command Prompt, PowerShell, Windows Terminal)")),
-		)
-		self.terminalsCheckBox.SetValue(conf["terminals"])
-
-		self.announceDeletedCheckBox = helper.addItem(
-			# Translators: Checkbox in the add-on settings panel.
-			wx.CheckBox(self, label=_("Announce &deleted text (backspace and delete)")),
-		)
-		self.announceDeletedCheckBox.SetValue(conf["announceDeleted"])
-
-		self.reviewCursorCheckBox = helper.addItem(
-			# Translators: Checkbox in the add-on settings panel.
-			wx.CheckBox(self, label=_("Apply to te&xt review (review cursor, numeric keypad)")),
-		)
-		self.reviewCursorCheckBox.SetValue(conf["reviewCursor"])
-
-	def onSave(self):
-		conf = config.conf[CONFIG_SECTION]
-		conf["enabled"] = self.enabledCheckBox.GetValue()
-		conf["characters"] = self.charactersCheckBox.GetValue()
-		conf["words"] = self.wordsCheckBox.GetValue()
-		index = self.wordModeChoice.GetSelection()
-		conf["wordMode"] = WORD_MODES[index] if 0 <= index < len(WORD_MODES) else WORD_MODE_MOVE
-		conf["reportBoundaries"] = self.boundariesCheckBox.GetValue()
-		conf["terminals"] = self.terminalsCheckBox.GetValue()
-		conf["announceDeleted"] = self.announceDeletedCheckBox.GetValue()
-		conf["reviewCursor"] = self.reviewCursorCheckBox.GetValue()
-
-
 class GlobalPlugin(ReviewPassedTextPlugin):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		config.conf.spec[CONFIG_SECTION] = confspec
-		self._panelAdded = False
-		if globalVars.appArgs.secure:
-			# Telas seguras: não adicionar interface de configuração.
-			return
-		NVDASettingsDialog.categoryClasses.append(CaretPassedTextSettingsPanel)
-		self._panelAdded = True
 
 	def _isReviewEnabled(self) -> bool:
-		return bool(getConf("enabled") and getConf("reviewCursor"))
-
-	def terminate(self):
-		if self._panelAdded:
-			try:
-				NVDASettingsDialog.categoryClasses.remove(CaretPassedTextSettingsPanel)
-			except ValueError:
-				pass
-		super().terminate()
+		return bool(getConf("enabled"))
 
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		# Só objetos que já são texto editável para o NVDA.
@@ -633,8 +514,7 @@ class GlobalPlugin(ReviewPassedTextPlugin):
 			return
 		clsList.insert(0, CaretPassedTextEditable)
 
-	# --- Comandos (o de ligar/desligar tem atalho padrão NVDA+Shift+F12; os demais
-	# podem ser definidos em Preferências > Definir comandos) ---
+	# --- Comando único: ligar/desligar (NVDA+Shift+F12) ---
 
 	@script(
 		# Translators: Description of a command in the Input gestures dialog.
@@ -652,57 +532,3 @@ class GlobalPlugin(ReviewPassedTextPlugin):
 		else:
 			# Translators: Reported when the add-on is turned off.
 			ui.message(_("Caret passed text off"))
-
-	@script(
-		# Translators: Description of a command in the Input gestures dialog.
-		description=_("Turns passed text for characters on or off"),
-		category=SCRIPT_CATEGORY,
-	)
-	def script_toggleCharacters(self, gesture):
-		conf = config.conf[CONFIG_SECTION]
-		conf["characters"] = not conf["characters"]
-		if conf["characters"]:
-			# Translators: Reported when passed text for characters is turned on.
-			ui.message(_("Passed characters on"))
-		else:
-			# Translators: Reported when passed text for characters is turned off.
-			ui.message(_("Passed characters off"))
-
-	@script(
-		# Translators: Description of a command in the Input gestures dialog.
-		description=_("Turns passed text for words on or off"),
-		category=SCRIPT_CATEGORY,
-	)
-	def script_toggleWords(self, gesture):
-		conf = config.conf[CONFIG_SECTION]
-		conf["words"] = not conf["words"]
-		if conf["words"]:
-			# Translators: Reported when passed text for words is turned on.
-			ui.message(_("Passed words on"))
-		else:
-			# Translators: Reported when passed text for words is turned off.
-			ui.message(_("Passed words off"))
-
-	@script(
-		# Translators: Description of a command in the Input gestures dialog.
-		description=_("Switches the word mode between announce only and TalkBack-like movement"),
-		category=SCRIPT_CATEGORY,
-	)
-	def script_cycleWordMode(self, gesture):
-		conf = config.conf[CONFIG_SECTION]
-		try:
-			index = WORD_MODES.index(conf["wordMode"])
-		except ValueError:
-			index = -1
-		conf["wordMode"] = WORD_MODES[(index + 1) % len(WORD_MODES)]
-		ui.message(_wordModeLabels()[conf["wordMode"]])
-
-	@script(
-		# Translators: Description of a command in the Input gestures dialog.
-		description=_("Opens the settings of the caret passed text add-on"),
-		category=SCRIPT_CATEGORY,
-	)
-	def script_openSettings(self, gesture):
-		if not self._panelAdded:
-			return
-		wx.CallAfter(gui.mainFrame.popupSettingsDialog, NVDASettingsDialog, CaretPassedTextSettingsPanel)
